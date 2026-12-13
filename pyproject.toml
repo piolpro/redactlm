@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redactlm"
+version = "0.1.0"
+description = "Local-first PII and secret redaction for prompts, transcripts and AI agent logs before external LLM calls."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+redactlm = "redactlm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
