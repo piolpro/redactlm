@@ -53,6 +53,8 @@ def scan_directory(root, kinds=None):
         dirs[:] = [d for d in dirs if d not in {".git", "node_modules", ".venv", "__pycache__"}]
         for name in sorted(files):
             path = os.path.join(current, name)
+            if os.path.islink(path) or not os.path.isfile(path):
+                continue
             try:
                 with open(path, encoding="utf-8", errors="replace") as handle:
                     result = redact_text(handle.read(), kinds)
